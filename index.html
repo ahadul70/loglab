@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogLab — O Level &amp; Class 9 Maths</title>
+  <meta name="description" content="Interactive learning lab for Class 9 and Cambridge O Level / IGCSE Add Math (4037, 0606, 4049) Logarithms & Exponents." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Header & Navigation -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="#explorer" class="brand" data-nav="explorer" aria-label="LogLab Home">
+          <span class="brand-mark" aria-hidden="true">log<sub>b</sub></span>
+          <span class="brand-text">
+            <strong>LogLab</strong>
+            <small>Class 9 &amp; O Level (4037 · 0606 · 4049)</small>
+          </span>
+        </a>
+      </div>
+
+      <div class="header-status">
+        <div class="stat-pill" title="Earned Practice Stars (10 Levels × 3 Stages)">
+          <span class="stat-dot dot-mastery"></span>
+          <span id="hdr-mastery">0/30 ★</span>
+        </div>
+        <div class="stat-pill" title="Current Practice Streak">
+          <span class="stat-dot dot-streak"></span>
+          <span id="hdr-streak">0 Streak</span>
+        </div>
+        <div class="stat-pill" title="Watched Study Videos">
+          <span class="stat-dot dot-videos"></span>
+          <span id="hdr-videos">0 Watched</span>
+        </div>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle Dark / Light Mode">
+          <span id="theme-icon">☾</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="module-nav" aria-label="Learning modules">
+      <div class="module-nav-inner">
+        <button class="nav-tab active" data-tab="explorer" type="button">
+          <span class="tab-num">1</span> Explorer &amp; Graphs
+        </button>
+        <button class="nav-tab" data-tab="laws" type="button">
+          <span class="tab-num">2</span> Laws &amp; Trap Clinic
+        </button>
+        <button class="nav-tab" data-tab="applications" type="button">
+          <span class="tab-num">3</span> Apps, Linear Law &amp; Calculus
+        </button>
+        <button class="nav-tab" data-tab="walkthroughs" type="button">
+          <span class="tab-num">4</span> Equation Tutor
+        </button>
+        <button class="nav-tab" data-tab="practice" type="button">
+          <span class="tab-num">5</span> Practice Arena
+        </button>
+        <button class="nav-tab" data-tab="videos" type="button">
+          <span class="tab-num">6</span> Video Library
+        </button>
+        <button class="nav-tab" data-tab="exam" type="button">
+          <span class="tab-num">7</span> Exam Sheet &amp; Quiz
+        </button>
+        <button class="nav-tab" data-tab="solver" type="button">
+          <span class="tab-num">8</span> Solution Calculator
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-container">
+    <!-- Color Legend Ribbon -->
+    <div class="legend-ribbon no-print" role="note">
+      <span class="legend-title">Color Key:</span>
+      <span class="token-pill tok-base">Base <em>b</em></span>
+      <span class="token-pill tok-exp">Exponent / Log Value <em>x</em></span>
+      <span class="token-pill tok-res">Result / Argument <em>y</em></span>
+      <span class="legend-eq">b<sup>x</sup> = y &nbsp;&harr;&nbsp; log<sub>b</sub>(y) = x &nbsp; (b &gt; 0, b &ne; 1, y &gt; 0)</span>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- MODULE 1: EXPLORER & FUNCTIONS/GRAPHS                             -->
+    <!-- ================================================================ -->
+    <section id="panel-explorer" class="module-panel active" aria-labelledby="title-explorer">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Module 1 · Foundations &amp; Visual Intuition</span>
+          <h1 id="title-explorer">Power &harr; Log Explorer &amp; Live Grapher</h1>
+          <p class="lead">A logarithm is just an exponent in disguise. Move the sliders to see how the exact same three numbers rearrange—and watch how exponential and log curves mirror each other across <code>y = x</code>.</p>
+        </div>
+        <div class="quick-actions" style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost" type="button" data-jump="practice" data-tier="0">Level 0: Indices Pre-Check</button>
+          <button class="btn btn-soft" type="button" data-jump="practice" data-tier="1">Start Level 1 Warm-Up &rarr;</button>
+        </div>
+      </div>
+
+      <div class="grid-2-uneven">
+        <!-- Left: Power <-> Log Interactive Bridge -->
+        <div class="card">
+          <div class="card-head">
+            <h2>1A. Interactive Power &harr; Log Bridge</h2>
+            <div class="segmented" id="mask-controls" role="group" aria-label="Memory mask self-test">
+              <button type="button" class="seg-btn active" data-mask="none">Show All</button>
+              <button type="button" class="seg-btn" data-mask="exp">Hide x</button>
+              <button type="button" class="seg-btn" data-mask="res">Hide y</button>
+              <button type="button" class="seg-btn" data-mask="base">Hide b</button>
+            </div>
+          </div>
+
+          <!-- Big Dual Equation Display -->
+          <div class="bridge-stage">
+            <div class="eq-box">
+              <span class="eq-label">Exponential Form</span>
+              <div class="eq-display" id="exp-form-display"></div>
+            </div>
+            <div class="bridge-arrow" aria-hidden="true">&harr;</div>
+            <div class="eq-box">
+              <span class="eq-label">Logarithmic Form</span>
+              <div class="eq-display" id="log-form-display"></div>
+            </div>
+          </div>
+
+          <!-- Memory Mask Self-Test Bar -->
+          <div id="mask-quiz-bar" class="mask-quiz-bar hidden">
+            <div class="mask-prompt" id="mask-prompt-text">What is the hidden value?</div>
+            <div class="mask-inputs">
+              <input type="text" id="mask-answer-input" placeholder="e.g. 3 or 1/8 or 0.5" autocomplete="off" />
+              <button type="button" class="btn btn-primary btn-sm" id="mask-check-btn">Check</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="mask-reveal-btn">Reveal</button>
+            </div>
+            <div id="mask-feedback" class="inline-feedback"></div>
+          </div>
+
+          <!-- Plain English Translation -->
+          <div class="intuition-banner" id="explorer-intuition"></div>
+
+          <!-- Sliders & Base Presets -->
+          <div class="controls-block">
+            <div class="control-row">
+              <div class="control-label-row">
+                <label for="base-slider"><span class="token-dot tok-base"></span> Base <strong>b</strong></label>
+                <span class="mono-val tok-base-text" id="base-readout">2</span>
+              </div>
+              <div class="preset-chips" id="base-presets">
+                <button type="button" class="chip active" data-base="2">2</button>
+                <button type="button" class="chip" data-base="3">3</button>
+                <button type="button" class="chip" data-base="5">5</button>
+                <button type="button" class="chip" data-base="10">10 (lg)</button>
+                <button type="button" class="chip" data-base="e">e &approx; 2.72 (ln)</button>
+                <button type="button" class="chip" data-base="0.5">0.5 (decay)</button>
+              </div>
+              <input type="range" id="base-slider" min="0.25" max="10" step="0.25" value="2" />
+              <div class="helper-note" id="base-warning">Valid base: <code>b &gt; 0</code> and <code>b &ne; 1</code> (because <code>1<sup>x</sup></code> is always <code>1</code>).</div>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label-row">
+                <label for="exp-slider"><span class="token-dot tok-exp"></span> Exponent / Log Output <strong>x</strong></label>
+                <span class="mono-val tok-exp-text" id="exp-readout">3</span>
+              </div>
+              <input type="range" id="exp-slider" min="-4" max="5" step="0.25" value="3" />
+              <div class="slider-ticks">
+                <span>-4 (reciprocal)</span>
+                <span>0 (always 1)</span>
+                <span>0.5 (&radic;b)</span>
+                <span>+5</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick O Level Presets -->
+          <div class="presets-footer">
+            <span class="mini-label">Classic O Level Cases:</span>
+            <div class="preset-chips" id="olevel-presets">
+              <button type="button" class="chip" data-b="2" data-x="3">2<sup>3</sup> = 8</button>
+              <button type="button" class="chip" data-b="2" data-x="-3">2<sup>-3</sup> = 1/8</button>
+              <button type="button" class="chip" data-b="9" data-x="0.5">9<sup>0.5</sup> = 3</button>
+              <button type="button" class="chip" data-b="10" data-x="3">lg(1000) = 3</button>
+              <button type="button" class="chip" data-b="e" data-x="2">ln(e<sup>2</sup>) = 2</button>
+              <button type="button" class="chip" data-b="0.5" data-x="-2">0.5<sup>-2</sup> = 4</button>
+              <button type="button" class="chip" data-b="5" data-x="0">log<sub>5</sub>(1) = 0</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live HTML5 Canvas Grapher -->
+        <div class="card">
+          <div class="card-head">
+            <h2>1B. Inverse Curves &amp; Tangent Probe</h2>
+            <div class="graph-toggles">
+              <label class="toggle-chip"><input type="checkbox" id="toggle-exp-curve" checked /> y = b<sup>x</sup></label>
+              <label class="toggle-chip"><input type="checkbox" id="toggle-log-curve" checked /> y = log<sub>b</sub>(x)</label>
+              <label class="toggle-chip"><input type="checkbox" id="toggle-mirror" checked /> y = x</label>
+              <label class="toggle-chip"><input type="checkbox" id="toggle-tangent" /> Add Math Tangent</label>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="log-graph-canvas" width="600" height="420" aria-label="Interactive graph of exponential and logarithmic functions"></canvas>
+          </div>
+
+          <!-- Tangent Slope Probe Controls (visible when Add Math Tangent toggled) -->
+          <div id="tangent-probe-box" class="tangent-probe hidden">
+            <div class="control-label-row">
+              <label for="tangent-x-slider">Tangent Probe Point <strong>x<sub>0</sub></strong> on log curve:</label>
+              <span class="mono-val" id="tangent-readout">x<sub>0</sub> = 2.00</span>
+            </div>
+            <input type="range" id="tangent-x-slider" min="0.25" max="6" step="0.05" value="2" />
+            <div class="tangent-stats" id="tangent-stats"></div>
+          </div>
+
+          <!-- Key Graph Facts -->
+          <div class="graph-facts" id="graph-facts"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- MODULE 2: LAWS OF LOGARITHMS & TRAP CLINIC                        -->
+    <!-- ================================================================ -->
+    <section id="panel-laws" class="module-panel" aria-labelledby="title-laws">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Module 2 · Core Identities &amp; Error Prevention</span>
+          <h1 id="title-laws">Laws Sandbox &amp; "Spot the Illegal Move" Clinic</h1>
+          <p class="lead">Test every logarithm law with real numbers to verify both sides match identically—then inspect the 4 most common exam traps so you never lose marks to them.</p>
+        </div>
+        <div class="quick-actions">
+          <button class="btn btn-soft" type="button" data-jump="practice" data-tier="4">Practice Level 4 Laws &rarr;</button>
+        </div>
+      </div>
+
+      <!-- 2A: Laws Sandbox -->
+      <div class="card">
+        <div class="card-head">
+          <h2>2A. Live Laws of Logarithms Sandbox</h2>
+          <span class="badge badge-ok" id="law-match-badge">Exact Match ✓</span>
+        </div>
+
+        <div class="law-tabs" id="law-tabs" role="tablist">
+          <button type="button" class="law-tab active" data-law="product">Product Law</button>
+          <button type="button" class="law-tab" data-law="quotient">Quotient Law</button>
+          <button type="button" class="law-tab" data-law="power">Power Law</button>
+          <button type="button" class="law-tab" data-law="cob">Change of Base</button>
+          <button type="button" class="law-tab" data-law="reciprocal">Reciprocal Swap</button>
+          <button type="button" class="law-tab" data-law="natural">Natural Log (ln &amp; e)</button>
+        </div>
+
+        <div class="law-workspace">
+          <div class="law-formula-hero" id="law-formula-hero"></div>
+          <div class="law-controls" id="law-controls"></div>
+          <div class="law-comparison">
+            <div class="compare-side">
+              <span class="eq-label">Left-Hand Side (LHS)</span>
+              <div class="compare-expr" id="law-lhs-expr"></div>
+              <div class="compare-val" id="law-lhs-val"></div>
+            </div>
+            <div class="compare-eq">=</div>
+            <div class="compare-side">
+              <span class="eq-label">Right-Hand Side (RHS)</span>
+              <div class="compare-expr" id="law-rhs-expr"></div>
+              <div class="compare-val" id="law-rhs-val"></div>
+            </div>
+          </div>
+          <div class="intuition-banner" id="law-why"></div>
+        </div>
+      </div>
+
+      <!-- 2B: Trap Clinic -->
+      <div class="section-subhead">
+        <h2>2B. "Spot the Illegal Move" Trap Clinic</h2>
+        <p>Click <strong>Test Counterexample</strong> on any card to prove with real numbers why these tempting shortcuts break down in O Level exams.</p>
+      </div>
+      <div class="trap-grid" id="trap-grid"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- MODULE 3: REAL-WORLD APPLICATIONS & ADD MATH CALCULUS             -->
+    <!-- ================================================================ -->
+    <section id="panel-applications" class="module-panel" aria-labelledby="title-applications">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Module 3 · Word Problems &amp; Add Math 4037 / 0606 / 4049</span>
+          <h1 id="title-applications">Real-World Applications &amp; Calculus with ln(x)</h1>
+          <p class="lead">See how logarithms solve "how long until..." growth &amp; decay problems, compress giant base-10 scales like Richter &amp; pH, and power differentiation &amp; integration in Add Math.</p>
+        </div>
+        <div class="quick-actions">
+          <button class="btn btn-soft" type="button" data-jump="practice" data-tier="10">Try Level 10 Add Math &rarr;</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- 3A: Growth & Decay Solver -->
+        <div class="card">
+          <div class="card-head">
+            <h2>3A. Compound Growth &amp; Decay Time Solver</h2>
+            <span class="badge badge-info">A = P<sub>0</sub>(1 &plusmn; r)<sup>t</sup></span>
+          </div>
+          <p class="card-desc">Whenever the unknown time <code>t</code> is trapped in the exponent, take <code>ln</code> (or <code>lg</code>) of both sides to bring it down.</p>
+
+          <div class="preset-chips" id="growth-presets">
+            <button type="button" class="chip active" data-p0="1000" data-r="8" data-a="2000">Savings Double (+8%)</button>
+            <button type="button" class="chip" data-p0="500" data-r="15" data-a="5000">Bacteria 10&times; (+15%)</button>
+            <button type="button" class="chip" data-p0="100" data-r="-12" data-a="50">Radioactive Half-Life (-12%)</button>
+            <button type="button" class="chip" data-p0="25000" data-r="-18" data-a="10000">Car Depreciation (-18%)</button>
+          </div>
+
+          <div class="input-grid-3">
+            <label class="field">
+              <span>Initial Value P<sub>0</sub></span>
+              <input type="number" id="app-p0" value="1000" min="1" step="10" />
+            </label>
+            <label class="field">
+              <span>Rate per Period (%)</span>
+              <input type="number" id="app-rate" value="8" min="-90" max="300" step="1" />
+            </label>
+            <label class="field">
+              <span>Target Value A</span>
+              <input type="number" id="app-target" value="2000" min="0.1" step="10" />
+            </label>
+          </div>
+
+          <div class="worked-box" id="growth-solution"></div>
+          <canvas id="growth-canvas" width="520" height="190" aria-label="Growth or decay curve"></canvas>
+        </div>
+
+        <!-- 3B: Base-10 Scale Explorer -->
+        <div class="card">
+          <div class="card-head">
+            <h2>3B. Base-10 Scales: Richter &amp; pH</h2>
+            <div class="segmented" id="scale-mode-toggle">
+              <button type="button" class="seg-btn active" data-scale="richter">Earthquakes (Richter)</button>
+              <button type="button" class="seg-btn" data-scale="ph">Acidity (pH)</button>
+            </div>
+          </div>
+          <p class="card-desc" id="scale-desc">Each +1 step on the Richter scale multiplies seismic wave amplitude by 10&times; (and energy by &approx; 31.6&times;).</p>
+
+          <div class="controls-block">
+            <div class="control-row">
+              <div class="control-label-row">
+                <label for="scale-v1" id="scale-l1">Event A Magnitude</label>
+                <span class="mono-val" id="scale-r1">5.0</span>
+              </div>
+              <input type="range" id="scale-v1" min="1" max="9" step="0.5" value="5" />
+            </div>
+            <div class="control-row">
+              <div class="control-label-row">
+                <label for="scale-v2" id="scale-l2">Event B Magnitude</label>
+                <span class="mono-val" id="scale-r2">7.0</span>
+              </div>
+              <input type="range" id="scale-v2" min="1" max="9" step="0.5" value="7" />
+            </div>
+          </div>
+
+          <div class="scale-result-box" id="scale-result"></div>
+        </div>
+      </div>
+
+      <!-- 3C: Add Math Calculus Lab -->
+      <div class="card mt-20">
+        <div class="card-head">
+          <h2>3C. Add Math Extension: Differentiation &amp; Integration of ln(ax + b)</h2>
+          <span class="badge badge-accent">Syllabus 4037 · 0606 · 4049</span>
+        </div>
+
+        <div class="calc-params">
+          <label class="field">
+            <span>Multiplier <strong>k</strong></span>
+            <input type="number" id="calc-k" value="6" min="-20" max="20" step="1" />
+          </label>
+          <label class="field">
+            <span>Inner coeff <strong>a</strong> (a &ne; 0)</span>
+            <input type="number" id="calc-a" value="3" min="-10" max="10" step="1" />
+          </label>
+          <label class="field">
+            <span>Constant <strong>b</strong></span>
+            <input type="number" id="calc-b" value="2" min="-20" max="20" step="1" />
+          </label>
+          <label class="field">
+            <span>Evaluate at <strong>x<sub>0</sub></strong></span>
+            <input type="number" id="calc-x0" value="2" step="0.5" />
+          </label>
+          <label class="field">
+            <span>Integral Lower <strong>x<sub>1</sub></strong></span>
+            <input type="number" id="calc-x1" value="0" step="1" />
+          </label>
+          <label class="field">
+            <span>Integral Upper <strong>x<sub>2</sub></strong></span>
+            <input type="number" id="calc-x2" value="4" step="1" />
+          </label>
+        </div>
+
+        <div class="grid-2 mt-16">
+          <div class="subcard" id="calc-diff-out"></div>
+          <div class="subcard" id="calc-int-out"></div>
+        </div>
+      </div>
+
+      <!-- 3D: Linear Law Lab (y = ab^x and y = ax^n) -->
+      <div class="card mt-20" id="linear-law-card">
+        <div class="card-head">
+          <div>
+            <h2>3D. Linear Law Lab: Straightening Curves with Logs</h2>
+            <p class="card-desc" style="margin:4px 0 0">A top-mark Cambridge <code>4037 / 0606 / 4049</code> question! Take logs of both sides to turn a curve into a straight line <code>Y = mX + c</code>, then read <code>a</code> and <code>b</code> (or <code>n</code>) from gradient and y-intercept.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <div class="segmented" id="ll-model-toggle" role="group" aria-label="Linear law model">
+              <button type="button" class="seg-btn active" data-model="exp">Exponential: y = ab<sup>x</sup></button>
+              <button type="button" class="seg-btn" data-model="pow">Power: y = ax<sup>n</sup></button>
+            </div>
+            <div class="segmented" id="ll-base-toggle" role="group" aria-label="Logarithm base">
+              <button type="button" class="seg-btn active" data-base="lg">Use lg (base 10)</button>
+              <button type="button" class="seg-btn" data-base="ln">Use ln (base e)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ll-controls-row">
+          <div class="control-row">
+            <div class="control-label-row">
+              <label for="ll-a-slider">Constant <strong>a</strong> (initial scale)</label>
+              <span class="mono-val tok-base-text" id="ll-a-readout">3.0</span>
+            </div>
+            <input type="range" id="ll-a-slider" min="1" max="12" step="0.5" value="3" />
+          </div>
+          <div class="control-row">
+            <div class="control-label-row">
+              <label for="ll-b-slider" id="ll-b-label">Growth Factor <strong>b</strong></label>
+              <span class="mono-val tok-exp-text" id="ll-b-readout">2.0</span>
+            </div>
+            <input type="range" id="ll-b-slider" min="0.5" max="4" step="0.25" value="2" />
+          </div>
+        </div>
+
+        <!-- Algebraic Derivation -->
+        <div class="worked-box" id="ll-derivation"></div>
+
+        <!-- Dual Canvas Comparison: Curved vs Straightened -->
+        <div class="grid-2 mt-16">
+          <div class="ll-canvas-card">
+            <div class="ll-canvas-head">
+              <strong>Original Curve</strong>
+              <span class="mono-val" id="ll-curve-eq">y = 3 &middot; 2<sup>x</sup></span>
+            </div>
+            <canvas id="ll-curve-canvas" width="520" height="270" aria-label="Original non-linear curve"></canvas>
+          </div>
+          <div class="ll-canvas-card">
+            <div class="ll-canvas-head">
+              <strong>Straightened Linear Law Graph (Y = mX + c)</strong>
+              <span class="mono-val tok-exp-text" id="ll-line-eq">lg y = (lg 2)x + lg 3</span>
+            </div>
+            <canvas id="ll-line-canvas" width="520" height="270" aria-label="Straightened logarithmic graph"></canvas>
+          </div>
+        </div>
+
+        <!-- Interactive Exam-Style Reverse Solver -->
+        <div class="subcard mt-16" id="ll-exam-drill">
+          <div class="card-head" style="margin-bottom:8px">
+            <h3>Exam Practice: Find Constants from Two Points on the Straight Line</h3>
+            <button type="button" class="btn btn-ghost btn-sm" id="ll-new-drill-btn">New Exam Question ↻</button>
+          </div>
+          <div id="ll-drill-prompt" style="font-size:0.9rem;margin-bottom:10px"></div>
+          <form id="ll-drill-form" class="ll-drill-inputs" autocomplete="off">
+            <label class="field">
+              <span>Find <strong>a</strong> (to 2–3 s.f.)</span>
+              <input type="text" id="ll-ans-a" placeholder="e.g. 2.51" />
+            </label>
+            <label class="field">
+              <span id="ll-ans-b-label">Find <strong>b</strong> (to 2–3 s.f.)</span>
+              <input type="text" id="ll-ans-b" placeholder="e.g. 1.78" />
+            </label>
+            <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap">
+              <button type="submit" class="btn btn-primary btn-sm">Check a &amp; b</button>
+              <button type="button" class="btn btn-soft btn-sm" id="ll-drill-sol-btn">Show Working</button>
+            </div>
+          </form>
+          <div id="ll-drill-feedback" class="feedback-box hidden"></div>
+          <div id="ll-drill-solution" class="worked-box hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- MODULE 4: STEP-BY-STEP EQUATION WALKTHROUGHS                      -->
+    <!-- ================================================================ -->
+    <section id="panel-walkthroughs" class="module-panel" aria-labelledby="title-walkthroughs">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Module 4 · Guided Algebraic Checkpoints</span>
+          <h1 id="title-walkthroughs">Step-by-Step Equation Walkthrough Tutor</h1>
+          <p class="lead">Master the 6 classic O Level &amp; Add Math equation types one checkpoint at a time. Choose the correct move at each step to unlock the next line of working.</p>
+        </div>
+        <div class="quick-actions">
+          <button class="btn btn-soft" type="button" data-jump="practice" data-tier="7">Practice Level 7 Equations &rarr;</button>
+        </div>
+      </div>
+
+      <div class="walkthrough-layout">
+        <aside class="walkthrough-sidebar" id="walkthrough-list" aria-label="Equation archetypes"></aside>
+        <div class="card walkthrough-stage" id="walkthrough-stage"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- MODULE 5: 10-LEVEL PROGRESSIVE PRACTICE ARENA                     -->
+    <!-- ================================================================ -->
+    <section id="panel-practice" class="module-panel" aria-labelledby="title-practice">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Module 5 · Step-by-Step Mastery Ladder</span>
+          <h1 id="title-practice">10-Level Progressive Practice Arena</h1>
+          <p class="lead">Build confidence one gentle step at a time. Each level has <strong>3 difficulty stages</strong> (<strong>Warm-Up</strong> &rarr; <strong>Core</strong> &rarr; <strong>Boss</strong>). Solve 3 questions in a stage to earn a star and unlock the next step up!</p>
+        </div>
+        <div class="quick-actions" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <label class="toggle-chip" title="Unlock all 10 levels and stages immediately to jump anywhere">
+            <input type="checkbox" id="free-explore-toggle" /> Unlock All Levels
+          </label>
+          <button class="btn btn-ghost btn-sm" type="button" id="reset-progress-btn">Reset Progress</button>
+        </div>
+      </div>
+
+      <!-- Journey Overview Bar -->
+      <div class="journey-bar" id="journey-bar"></div>
+
+      <!-- Collapsible My Mistake Vault Drawer -->
+      <div class="card vault-panel hidden" id="mistake-vault-panel">
+        <div class="card-head">
+          <div>
+            <h2>My Mistake Vault · Smart Spaced Review</h2>
+            <p class="card-desc" style="margin:3px 0 0">Every missed problem lands here automatically. Solve a vaulted problem correctly <strong>twice</strong> to graduate it out of the vault!</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary btn-sm" id="vault-start-btn">Practice Next Vault Item &rarr;</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="vault-clear-btn">Clear Vault</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="vault-close-btn">Close &times;</button>
+          </div>
+        </div>
+        <div id="vault-summary" class="vault-summary"></div>
+        <div id="vault-list" class="vault-list"></div>
+      </div>
+
+      <!-- Level 0 Pre-Check Full-Width Bridge Card -->
+      <div id="level0-banner" class="level0-card" role="button" tabindex="0"></div>
+
+      <!-- 10-Level Roadmap Grid -->
+      <div class="level-grid" id="tier-grid" role="tablist" aria-label="Practice levels"></div>
+
+      <!-- Active Practice Workspace -->
+      <div class="card practice-stage">
+        <!-- Vault Review Active Strip -->
+        <div id="vault-mode-banner" class="vault-mode-banner hidden">
+          <div>
+            <strong>Vault Review Mode</strong> · <span id="vault-mode-detail">Clear this mistake 2 times to master it!</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="vault-exit-btn">Exit Vault Review</button>
+        </div>
+
+        <div class="practice-topbar">
+          <div>
+            <span class="badge badge-info" id="practice-tier-badge">Level 1</span>
+            <span class="practice-topic" id="practice-topic-label">Power ↔ Log Basics</span>
+            <span class="practice-band-pill" id="practice-band-label">Beginner</span>
+          </div>
+          <div class="practice-meta">
+            <span id="practice-tier-progress">0 / 3 in Stage</span>
+            <button type="button" class="btn btn-soft btn-sm" id="scratchpad-toggle-btn" aria-expanded="false">✏ Working Pad</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="new-question-btn">Skip / New ↻</button>
+          </div>
+        </div>
+
+        <!-- 3-Stage Sub-Difficulty Stepper -->
+        <div class="stage-stepper" id="stage-stepper" role="tablist" aria-label="Difficulty stages within level"></div>
+
+        <!-- Stage Progress Dots & Goal -->
+        <div class="stage-goal-bar" id="stage-goal-bar"></div>
+
+        <!-- Level-Up / Stage-Complete Celebration Banner -->
+        <div id="levelup-banner" class="levelup-banner hidden"></div>
+
+        <!-- Split Workspace: Question (Left) + Collapsible Interactive Scratchpad (Right) -->
+        <div class="practice-split" id="practice-split">
+          <div class="practice-main-col">
+            <div class="question-card">
+              <div class="question-meta-row">
+                <span class="q-counter" id="question-counter">Question 1</span>
+                <span class="q-diff-tag" id="question-diff-tag">Stage 1 · Warm-Up</span>
+              </div>
+              <div class="question-prompt" id="question-prompt"></div>
+              <div class="question-format-hint" id="question-format-hint"></div>
+            </div>
+
+            <form id="practice-form" class="answer-row" autocomplete="off">
+              <input type="text" id="practice-answer" placeholder="Type your answer..." aria-label="Your answer" />
+              <button type="submit" class="btn btn-primary" id="check-answer-btn">Check Answer</button>
+              <button type="button" class="btn btn-soft" id="hint-btn">Hint (1/3)</button>
+              <button type="button" class="btn btn-ghost" id="show-solution-btn">Full Solution</button>
+            </form>
+
+            <!-- Quick-Insert Math Keys -->
+            <div class="math-keypad" id="math-keypad" aria-label="Quick math symbols">
+              <span class="keypad-label">Quick insert:</span>
+              <button type="button" class="key-btn" data-ins="-">&minus;</button>
+              <button type="button" class="key-btn" data-ins="/">/</button>
+              <button type="button" class="key-btn" data-ins="1/2">1/2</button>
+              <button type="button" class="key-btn" data-ins="1/3">1/3</button>
+              <button type="button" class="key-btn" data-ins="ln(">ln(</button>
+              <button type="button" class="key-btn" data-ins="lg(">lg(</button>
+              <button type="button" class="key-btn" data-ins=", ">, (two roots)</button>
+              <button type="button" class="key-btn" data-ins="p">p</button>
+              <button type="button" class="key-btn" data-ins="q">q</button>
+            </div>
+
+            <div id="practice-feedback" class="feedback-box hidden"></div>
+            <div id="adaptive-nudge" class="nudge-box hidden"></div>
+            <div id="hint-ladder" class="hint-ladder"></div>
+            <div id="full-solution-box" class="worked-box hidden"></div>
+          </div>
+
+          <!-- Collapsible Interactive Scratchpad / Working Box -->
+          <aside class="scratchpad-panel hidden" id="scratchpad-panel" aria-label="Interactive working scratchpad">
+            <div class="sp-header">
+              <div class="segmented" id="sp-mode-toggle" role="group" aria-label="Scratchpad mode">
+                <button type="button" class="seg-btn active" data-spmode="draw">✏ Draw / Stylus</button>
+                <button type="button" class="seg-btn" data-spmode="type">⌨ Type Steps</button>
+              </div>
+              <label class="toggle-chip" style="font-size:0.72rem" title="Automatically wipe scratchpad when moving to a new question">
+                <input type="checkbox" id="sp-autoclear-toggle" checked /> Auto-clear
+              </label>
+            </div>
+
+            <!-- Mode A: Draw / Stylus Canvas -->
+            <div id="sp-draw-view" class="sp-view">
+              <div class="sp-toolbar">
+                <div class="sp-swatches" id="sp-swatches" role="group" aria-label="Pen color">
+                  <button type="button" class="sp-swatch active" data-color="ink" title="Ink" aria-label="Ink"></button>
+                  <button type="button" class="sp-swatch" data-color="#4f46e5" style="background:#4f46e5" title="Indigo" aria-label="Indigo"></button>
+                  <button type="button" class="sp-swatch" data-color="#0d9488" style="background:#0d9488" title="Teal" aria-label="Teal"></button>
+                  <button type="button" class="sp-swatch" data-color="#e11d48" style="background:#e11d48" title="Rose" aria-label="Rose"></button>
+                </div>
+                <div class="sp-tools">
+                  <button type="button" class="key-btn active" id="sp-pen-btn" title="Pen">Pen</button>
+                  <button type="button" class="key-btn" id="sp-eraser-btn" title="Eraser">Eraser</button>
+                  <button type="button" class="key-btn active" id="sp-grid-btn" title="Toggle math grid">Grid</button>
+                  <button type="button" class="key-btn" id="sp-undo-btn" title="Undo last stroke">Undo</button>
+                  <button type="button" class="key-btn" id="sp-clear-draw-btn" title="Clear canvas">Clear</button>
+                </div>
+              </div>
+              <div class="sp-canvas-wrap">
+                <canvas id="sp-canvas" width="440" height="300" aria-label="Stylus and mouse drawing scratchpad"></canvas>
+              </div>
+              <div class="sp-foot-note">Draw freely with mouse, finger, or stylus. Vector strokes stay sharp on resize &amp; Dark Mode.</div>
+            </div>
+
+            <!-- Mode B: Typed Line-by-Line Working Box -->
+            <div id="sp-type-view" class="sp-view hidden">
+              <div class="sp-type-keys" id="sp-type-keys">
+                <button type="button" class="key-btn" data-tins="²">x²</button>
+                <button type="button" class="key-btn" data-tins="³">x³</button>
+                <button type="button" class="key-btn" data-tins="√">√</button>
+                <button type="button" class="key-btn" data-tins=" ⇒ ">⇒</button>
+                <button type="button" class="key-btn" data-tins="log₂(">log₂(</button>
+                <button type="button" class="key-btn" data-tins="ln(">ln(</button>
+                <button type="button" class="key-btn" data-tins="lg(">lg(</button>
+                <button type="button" class="key-btn" data-tins=" × ">×</button>
+                <button type="button" class="key-btn" data-tins=" ÷ ">÷</button>
+              </div>
+              <textarea id="sp-textarea" class="sp-textarea" placeholder="Step 1: Rewrite using log law...&#10;Step 2: Simplify both sides...&#10;Step 3: x = ..."></textarea>
+              <div class="sp-type-footer">
+                <button type="button" class="btn btn-soft btn-sm" id="sp-copy-ans-btn">Use Last Line as Answer &rarr;</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="sp-clear-type-btn">Clear Text</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- MODULE 6: 200-VIDEO STUDY LIBRARY                                 -->
+    <!-- ================================================================ -->
+    <section id="panel-videos" class="module-panel" aria-labelledby="title-videos">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Module 6 · Curated Syllabus Playlists &amp; CSV Importer</span>
+          <h1 id="title-videos">O Level &amp; Add Math Video Study Library</h1>
+          <p class="lead">Organized across all 9 logarithm modules (<code>M1–M9</code>) and exam boards. Check off lessons as you watch them—or import your own 200-video CSV directly into the browser.</p>
+        </div>
+        <div class="quick-actions">
+          <label class="btn btn-primary" for="csv-import-input">Import CSV Catalog</label>
+          <input type="file" id="csv-import-input" accept=".csv,text/csv" class="sr-only" />
+          <button class="btn btn-ghost btn-sm hidden" type="button" id="reset-catalog-btn">Restore Default</button>
+        </div>
+      </div>
+
+      <!-- Library Summary Banner & Progress -->
+      <div class="video-stats-bar" id="video-stats-bar"></div>
+
+      <!-- Module Filter Pills (M1 - M9) -->
+      <div class="module-filter-pills" id="video-module-pills"></div>
+
+      <!-- Search & Dropdown Filters -->
+      <div class="card filter-card">
+        <div class="filter-bar">
+          <input type="search" id="video-search" placeholder="Search title, channel, topic, or syllabus code (e.g. 4037, past paper, ln)..." aria-label="Search videos" />
+          <select id="video-board-filter" aria-label="Filter by exam board">
+            <option value="all">All Exam Boards</option>
+          </select>
+          <select id="video-type-filter" aria-label="Filter by video type">
+            <option value="all">All Types</option>
+            <option value="concept">Concept &amp; Practice</option>
+            <option value="past-paper">Past Papers</option>
+          </select>
+          <select id="video-status-filter" aria-label="Filter by watch status">
+            <option value="all">All Status</option>
+            <option value="unwatched">Unwatched Only</option>
+            <option value="watched">Watched Only</option>
+          </select>
+        </div>
+        <div id="csv-import-status" class="inline-feedback"></div>
+      </div>
+
+      <!-- Video Cards Grid -->
+      <div class="video-grid" id="video-grid"></div>
+      <div class="pagination-bar" id="video-pagination"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- MODULE 7: EXAM CHEAT SHEET & CONFIDENCE QUIZ                      -->
+    <!-- ================================================================ -->
+    <section id="panel-exam" class="module-panel" aria-labelledby="title-exam">
+      <div class="section-header no-print">
+        <div>
+          <span class="eyebrow">Module 7 · Exam Readiness, Past-Paper Simulator &amp; Cheat Sheet</span>
+          <h1 id="title-exam">Confidence Quiz, Past-Paper Mini-Exam &amp; Formula Sheet</h1>
+          <p class="lead">Check your pillars with the 6-question diagnostic, sit a realistic 20-mark mixed past paper with official-style <code>M1 / A1</code> mark schemes, or print the clean Index &harr; Log cheat sheet.</p>
+        </div>
+        <div class="quick-actions" style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-soft" href="#mini-exam-card">Past-Paper Mini-Exam &darr;</a>
+          <button class="btn btn-primary" type="button" id="print-sheet-btn">Print Formula Sheet ⎙</button>
+        </div>
+      </div>
+
+      <!-- 7A: 6-Question Confidence Builder Quiz -->
+      <div class="card no-print" id="confidence-quiz-card">
+        <div class="card-head">
+          <h2>7A. 6-Question Confidence Builder Checkup</h2>
+          <div class="quiz-controls">
+            <label class="toggle-chip"><input type="checkbox" id="quiz-timer-toggle" /> Gentle 6-min Timer</label>
+            <span class="mono-val hidden" id="quiz-timer-display">06:00</span>
+            <button type="button" class="btn btn-soft btn-sm" id="quiz-restart-btn">Restart Quiz</button>
+          </div>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+
+      <!-- 7B: Mixed Past-Paper Mini-Exam with M1 / A1 Mark Scheme -->
+      <div class="card no-print mt-20" id="mini-exam-card">
+        <div class="card-head">
+          <div>
+            <h2>7B. Mixed Past-Paper Mini-Exam (M1 / A1 Mark Scheme)</h2>
+            <p class="card-desc" style="margin:4px 0 0">Unlabeled exam questions mixing all topics (20 marks each). Write your working, submit, and grade yourself line-by-line against Cambridge-style <code>B1 / M1 / A1</code> method &amp; accuracy marks!</p>
+          </div>
+          <div class="quiz-controls">
+            <label class="toggle-chip"><input type="checkbox" id="me-timer-toggle" /> 15-min Exam Timer</label>
+            <span class="mono-val hidden" id="me-timer-display">15:00</span>
+          </div>
+        </div>
+
+        <!-- Paper Selector Tabs (A, B, C) -->
+        <div class="me-paper-tabs" id="me-paper-tabs" role="tablist"></div>
+
+        <!-- Exam Body (Questions or Graded Mark Scheme View) -->
+        <div id="me-stage"></div>
+      </div>
+
+      <!-- 7C: Printable Formula Sheet & Strategy Guide -->
+      <div class="card print-sheet mt-20">
+        <div class="print-header">
+          <div>
+            <h2>7C. O Level &amp; Class 9 Logarithms — Master Formula Sheet</h2>
+            <p class="card-desc">Cambridge O Level / IGCSE Add Math (4037 · 0606), Singapore A-Math (4049), Class 9 &amp; SPM</p>
+          </div>
+          <span class="badge badge-ok no-print">Print-Ready Layout</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="formula-table">
+            <thead>
+              <tr>
+                <th>Concept / Rule</th>
+                <th>Index (Power) Form</th>
+                <th>Logarithm Form</th>
+                <th>Exam Reminder</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Definition</strong></td>
+                <td><code>b<sup>x</sup> = y</code></td>
+                <td><code>log<sub>b</sub>(y) = x</code></td>
+                <td>Base <code>b &gt; 0, b &ne; 1</code>; Argument <code>y &gt; 0</code></td>
+              </tr>
+              <tr>
+                <td><strong>Zero Rule</strong></td>
+                <td><code>b<sup>0</sup> = 1</code></td>
+                <td><code>log<sub>b</sub>(1) = 0</code></td>
+                <td>Log of 1 is <em>always</em> 0 in any valid base</td>
+              </tr>
+              <tr>
+                <td><strong>Identity Rule</strong></td>
+                <td><code>b<sup>1</sup> = b</code></td>
+                <td><code>log<sub>b</sub>(b) = 1</code></td>
+                <td><code>lg(10) = 1</code> and <code>ln(e) = 1</code></td>
+              </tr>
+              <tr>
+                <td><strong>Product Law</strong></td>
+                <td><code>b<sup>m</sup> &middot; b<sup>n</sup> = b<sup>m+n</sup></code></td>
+                <td><code>log<sub>b</sub>(MN) = log<sub>b</sub>M + log<sub>b</sub>N</code></td>
+                <td>Same base required! NOT for <code>log(M + N)</code></td>
+              </tr>
+              <tr>
+                <td><strong>Quotient Law</strong></td>
+                <td><code>b<sup>m</sup> / b<sup>n</sup> = b<sup>m-n</sup></code></td>
+                <td><code>log<sub>b</sub>(M/N) = log<sub>b</sub>M - log<sub>b</sub>N</code></td>
+                <td>NOT equal to <code>(log M) / (log N)</code></td>
+              </tr>
+              <tr>
+                <td><strong>Power Law</strong></td>
+                <td><code>(b<sup>m</sup>)<sup>k</sup> = b<sup>mk</sup></code></td>
+                <td><code>log<sub>b</sub>(M<sup>k</sup>) = k &middot; log<sub>b</sub>M</code></td>
+                <td>Applies to <code>M<sup>k</sup></code> inside, NOT <code>(log M)<sup>k</sup></code></td>
+              </tr>
+              <tr>
+                <td><strong>Change of Base</strong></td>
+                <td>&mdash;</td>
+                <td><code>log<sub>a</sub>(x) = log<sub>c</sub>(x) / log<sub>c</sub>(a)</code></td>
+                <td>Use <code>lg</code> or <code>ln</code> for calculator; <code>log<sub>a</sub>b = 1 / log<sub>b</sub>a</code></td>
+              </tr>
+              <tr>
+                <td><strong>Natural Log &amp; e</strong></td>
+                <td><code>e<sup>ln x</sup> = x</code></td>
+                <td><code>ln(e<sup>x</sup>) = x</code></td>
+                <td><code>e<sup>x</sup> &gt; 0</code> always (reject <code>e<sup>x</sup> &le; 0</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Add Math Calculus</strong></td>
+                <td><code>d/dx [e<sup>ax+b</sup>] = a e<sup>ax+b</sup></code></td>
+                <td><code>d/dx [ln(ax+b)] = a / (ax+b)</code></td>
+                <td><code>&int; 1/(ax+b) dx = (1/a) ln|ax+b| + c</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2 mt-20">
+          <div class="subcard">
+            <h3>Domain &amp; Final-Check Checklist (Save 2–3 Marks!)</h3>
+            <ul class="check-list">
+              <li><strong>Argument must be strictly positive:</strong> Substitute every root back into the <em>original</em> equation. Reject any root that makes an argument <code>&le; 0</code>.</li>
+              <li><strong>Base restrictions:</strong> If the unknown is in the base (<code>log<sub>x</sub></code>), require <code>x &gt; 0</code> and <code>x &ne; 1</code>.</li>
+              <li><strong>Hidden quadratics in e<sup>x</sup> or a<sup>x</sup>:</strong> Since <code>a<sup>x</sup> &gt; 0</code> always, reject negative roots for <code>u = a<sup>x</sup></code> immediately.</li>
+              <li><strong>Rounding accuracy:</strong> Keep full calculator precision mid-working; round final non-exact answers to <strong>3 significant figures</strong> (Cambridge standard).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <h3>Scientific Calculator Guide (Casio fx-991EX / CW / 82MS)</h3>
+            <ul class="check-list">
+              <li><strong><code>log</code> key:</strong> Always means <strong>base 10</strong> (<code>lg</code>), e.g., <code>log(100) = 2</code>.</li>
+              <li><strong><code>ln</code> key:</strong> Always means <strong>base e</strong> (<code>log<sub>e</sub></code>), e.g., <code>ln(e) = 1</code>.</li>
+              <li><strong><code>SHIFT + ln</code>:</strong> Enters <code>e<sup>□</sup></code> for exponential answers.</li>
+              <li><strong>Any base <code>log<sub>□</sub>(□)</code>:</strong> Direct key on fx-991EX/CW. On older calculators (fx-82MS), type <code>log(y) &divide; log(b)</code> using Change of Base!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- MODULE 8: DETAILED STEP-BY-STEP SOLUTION CALCULATOR               -->
+    <!-- ================================================================ -->
+    <section id="panel-solver" class="module-panel" aria-labelledby="title-solver">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Module 8 · Teacher-Style Step-by-Step Solver</span>
+          <h1 id="title-solver">Detailed Logarithm &amp; Exponent Solution Calculator</h1>
+          <p class="lead">Type any homework equation or pick a plug-in template below. Every solution shows <strong>which rule is applied at each step</strong>, all intermediate algebra, exact + 3 s.f. answers, and automatic <strong>domain &amp; extraneous root checks</strong>.</p>
+        </div>
+        <div class="quick-actions">
+          <button class="btn btn-soft" type="button" data-jump="practice" data-tier="1">Practice What You Learned &rarr;</button>
+        </div>
+      </div>
+
+      <!-- 8A: Smart Free-Text Solver Input -->
+      <div class="card">
+        <div class="card-head">
+          <h2>8A. Smart Problem Input (Type Any Equation or Expression)</h2>
+          <span class="badge badge-info">Auto-Detects Problem Type</span>
+        </div>
+
+        <form id="solver-free-form" class="solver-input-row" autocomplete="off">
+          <input type="text" id="solver-free-input" placeholder="e.g. log_2(x) + log_2(x - 2) = 3   or   3^(2x - 1) = 5^(x + 1)   or   0.8^x < 0.05" aria-label="Enter math problem to solve" />
+          <button type="submit" class="btn btn-primary" id="solver-free-btn">Solve Step-by-Step &rarr;</button>
+        </form>
+
+        <!-- Math Equation Builder Keypad (Log with selectable base, √, Brackets, Power) -->
+        <div class="solver-keypad-bar" aria-label="Equation builder buttons">
+          <div class="solver-log-picker" role="group" aria-label="Insert logarithm with selectable base">
+            <label for="solver-base-select" class="keypad-label" style="margin:0">Log base:</label>
+            <select id="solver-base-select" class="solver-base-select" aria-label="Select logarithm base">
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10 (lg)</option>
+              <option value="e">e (ln)</option>
+              <option value="x">x</option>
+            </select>
+            <button type="button" class="btn btn-soft btn-sm" id="solver-insert-log-btn">log<sub>2</sub>( )</button>
+          </div>
+
+          <div class="solver-math-keys" id="solver-math-keys">
+            <button type="button" class="key-btn" data-open="√(" data-close=")" title="Insert square root"><strong>&radic;( )</strong></button>
+            <button type="button" class="key-btn" data-open="(" data-close=")" title="Insert brackets"><strong>( )</strong></button>
+            <button type="button" class="key-btn" data-open="^(" data-close=")" title="Insert power"><strong>x<sup>&#9633;</sup></strong> Power</button>
+            <button type="button" class="key-btn" data-open="^2" data-close="" title="Insert squared">x<sup>2</sup></button>
+            <button type="button" class="key-btn" data-open="e^(" data-close=")" title="Insert e to the power">e<sup>&#9633;</sup></button>
+            <button type="button" class="key-btn" data-open=" = " data-close="" title="Equals">=</button>
+            <button type="button" class="key-btn" data-open=" < " data-close="" title="Less than">&lt;</button>
+            <button type="button" class="key-btn" data-open=" > " data-close="" title="Greater than">&gt;</button>
+            <button type="button" class="key-btn" data-open="/" data-close="" title="Fraction / Divide">/</button>
+            <button type="button" class="key-btn" id="solver-clear-input-btn" title="Clear input">Clear</button>
+          </div>
+        </div>
+
+        <div class="solver-examples">
+          <span class="mini-label" style="margin-bottom:5px">Try a Classic O Level Example (click to solve):</span>
+          <div class="preset-chips" id="solver-example-chips">
+            <button type="button" class="chip" data-ex="log_2(x) + log_2(x - 2) = 3">log₂(x) + log₂(x − 2) = 3</button>
+            <button type="button" class="chip" data-ex="3^(2x - 1) = 5^(x + 1)">3^(2x − 1) = 5^(x + 1)</button>
+            <button type="button" class="chip" data-ex="0.8^x < 0.05">0.8^x &lt; 0.05 (Sign Flip!)</button>
+            <button type="button" class="chip" data-ex="2^(2x) - 5(2^x) + 4 = 0">2^(2x) − 5(2^x) + 4 = 0</button>
+            <button type="button" class="chip" data-ex="e^(2x) - 4e^x - 5 = 0">e^(2x) − 4e^x − 5 = 0</button>
+            <button type="button" class="chip" data-ex="log_2(x) + 4*log_x(2) = 5">log₂(x) + 4 logₓ(2) = 5</button>
+            <button type="button" class="chip" data-ex="2*log_3(6) - log_3(4)">2 log₃(6) − log₃(4)</button>
+            <button type="button" class="chip" data-ex="log_8(16)">log₈(16)</button>
+            <button type="button" class="chip" data-ex="log_3(2x - 1) = 2">log₃(2x − 1) = 2</button>
+            <button type="button" class="chip" data-ex="d/dx 4*ln(3x - 1)">d/dx [4 ln(3x − 1)]</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8B: Guided Plug-In Templates + Detailed Solution Stage -->
+      <div class="solver-layout mt-20">
+        <!-- Left: 6 Structured Plug-in-Your-Numbers Templates -->
+        <div class="card">
+          <div class="card-head">
+            <h2>8B. Or Pick a Plug-In Template</h2>
+          </div>
+          <div class="solver-tpl-tabs" id="solver-tpl-tabs" role="tablist">
+            <button type="button" class="law-tab active" data-tpl="eval">Evaluate / Combine</button>
+            <button type="button" class="law-tab" data-tpl="exp">Exp Eq / Inequality</button>
+            <button type="button" class="law-tab" data-tpl="logeq">Log Equations</button>
+            <button type="button" class="law-tab" data-tpl="quad">Hidden Quadratic</button>
+            <button type="button" class="law-tab" data-tpl="recip">Reciprocal Base</button>
+            <button type="button" class="law-tab" data-tpl="calc">Calculus (ln)</button>
+          </div>
+          <div id="solver-tpl-form-area"></div>
+        </div>
+
+        <!-- Right: Detailed Step-by-Step Solution Output -->
+        <div class="card solver-output-card" id="solver-output-card">
+          <div id="solver-output"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer no-print">
+    <p><strong>LogLab</strong> — Interactive Study Platform for Class 9 &amp; O Level Logarithms. All mastery badges &amp; video progress are saved locally in your browser.</p>
+  </footer>
+
+  <!-- Scripts (standard defer order so app works both over http://localhost and file://) -->
+  <script defer src="js/app.js"></script>
+  <script defer src="js/explorer.js"></script>
+  <script defer src="js/laws.js"></script>
+  <script defer src="js/applications.js"></script>
+  <script defer src="js/linear-law.js"></script>
+  <script defer src="js/walkthroughs.js"></script>
+  <script defer src="js/practice.js"></script>
+  <script defer src="js/scratchpad.js"></script>
+  <script defer src="js/video-data.js"></script>
+  <script defer src="js/videos.js"></script>
+  <script defer src="js/exam.js"></script>
+  <script defer src="js/mini-exam.js"></script>
+  <script defer src="js/solver.js"></script>
+</body>
+</html>
